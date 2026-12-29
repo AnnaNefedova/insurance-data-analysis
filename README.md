@@ -4,6 +4,24 @@
 
 An exploratory and predictive analysis of an insurance dataset, including customer characteristics, charge distributions, linear regression, and a toy binary classification experiment. The portfolio emphasizes data-quality checks, reproducible evaluation and honest interpretation of model limitations.
 
+**[Visual report — all charts](RESULTS.md)** · [Exploratory notebook](analysis.ipynb) · [Modeling notebook](modeling.ipynb)
+
+## Research questions
+
+1. Which observed customer characteristics are associated with insurance charges?
+2. How well does linear regression estimate charges on a held-out sample?
+3. Does the educational smoking-status classifier improve on a simple majority-class rule, and how sensitive are results to duplicate records?
+
+## Selected visual results
+
+![Insurance charges by smoking status](figures/charges-by-smoking-status.png)
+
+The average charge is about 3.8 times higher for smokers in the supplied sample. The difference is not adjusted for other factors and is not a causal effect.
+
+![Actual and predicted insurance charges](figures/actual-vs-predicted-charges.png)
+
+The baseline regression captures the broad structure of charges, with held-out R² of 0.7482. The classification task is less successful: raw accuracy of 49.40% is lower than the majority-class baseline of 78.85%, and ROC AUC is near 0.5. [See the full visual error analysis, including confusion matrices.](RESULTS.md#4-classification-and-error-analysis)
+
 ## Data and key findings
 
 - 2,772 records and 7 variables; no missing values.
@@ -31,10 +49,17 @@ The classifier has limited discriminatory power; the majority-class baseline and
 
 ## Repository structure
 
+- [RESULTS.md](RESULTS.md) — full visual report and interpretation.
+- [figures/](figures/) — standalone PNG figures.
+
 - [analysis.ipynb](analysis.ipynb) — EDA and data-quality audit.
 - [modeling.ipynb](modeling.ipynb) — regression, classification, confusion matrices, baseline comparison and sensitivity analysis.
 - [data/insurance.csv](data/insurance.csv) — supplied coursework dataset.
 - [requirements.txt](requirements.txt) — environment dependencies.
+
+## View the project
+
+Start with the images in this README or open the [visual report](RESULTS.md) to browse all figures. The notebook is the reproducible code-and-analysis artifact; GitHub normally renders it as a notebook. If the notebook opens as raw JSON or its preview fails, use the standalone visual report or open the notebook in Jupyter.
 
 ## Run locally
 
